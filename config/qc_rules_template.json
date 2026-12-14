@@ -1,0 +1,30 @@
+{
+  "_readme": "字段级 QC 规则模板。运行时必须用 case 的数据字典/per-metric QC 规则填充 fields。未给出物理上下限的字段，引擎只用 IQR 分布诊断并标记(flag)，不删除、不盖帽。",
+  "fields": {
+    "_example_metric": {
+      "unit": "mg/L",
+      "physical_min": 0,
+      "physical_max": 100,
+      "lod": 0.01,
+      "missing_codes": ["-999", "未检测"],
+      "dedup_key": false,
+      "source": "数据字典第2节 / per-metric QC 表"
+    }
+  },
+  "diagnostic": {
+    "iqr_multiplier": 1.5,
+    "min_points_for_iqr": 4,
+    "outlier_policy": "flag_by_default; cap_only_when_physical_rule_present; never_silent_delete"
+  },
+  "dedup": {
+    "keep": "most_complete_record",
+    "normalize": ["lowercase", "strip_whitespace", "unify_mu_symbol", "collapse_unit_writing"],
+    "key_source": "from_dictionary: sample_id/timestamp/subject_id/batch"
+  },
+  "forbidden": [
+    "infer_population_statistics",
+    "impute_missing_or_invalid_source_values",
+    "silently_overwrite_original_file",
+    "report_numbers_that_disagree_with_result_table"
+  ]
+}
