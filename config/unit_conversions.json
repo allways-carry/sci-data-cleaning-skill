@@ -1,0 +1,43 @@
+{
+  "_readme": "单位换算映射表。每条换算记录原单位、目标基准单位、乘数因子，结果可逆(保留原值与原单位)。不做静默换算，不丢有效位。运行时按 case 的 per-metric 单位规则校正。",
+  "families": {
+    "concentration_mass": {
+      "base": "mg/L",
+      "factors": {
+        "mg/L": 1.0,
+        "μg/L": 0.001,
+        "ug/L": 0.001,
+        "µg/L": 0.001,
+        "mg/mL": 1000.0,
+        "μg/mL": 1.0,
+        "ug/mL": 1.0,
+        "ppm": 1.0,
+        "ppb": 0.001
+      }
+    },
+    "concentration_molar": {
+      "base": "mol/L",
+      "factors": {
+        "mol/L": 1.0,
+        "mmol/L": 0.001,
+        "μmol/L": 0.000001,
+        "umol/L": 0.000001
+      }
+    },
+    "temperature": {
+      "base": "°C",
+      "factors": { "°C": 1.0, "℃": 1.0, "C": 1.0 },
+      "_note": "华氏度需仿射变换(非乘性)，本引擎仅处理乘性族；Fahrenheit 出现时标记待人工，不静默换算。"
+    }
+  },
+  "significant_figures": {
+    "_note": "保留原始有效位；换算结果用 Decimal 精确表示，不四舍五入到固定小数位。",
+    "preserve_input_precision": true
+  },
+  "reversibility": {
+    "keep_original_value": true,
+    "keep_original_unit": true,
+    "record_factor": true,
+    "reverse_formula": "base_value / factor -> original_value * original_unit"
+  }
+}
