@@ -1,0 +1,12 @@
+{
+  "_readme": "缺失与哨兵值语义字典。分类优先级: below_lod > unmeasured > entry_missing > true_zero。运行时会被 case 的数据字典覆盖/补充。绝不把哨兵当有效数值，绝不均值填补。",
+  "below_lod": ["<LOD", "<LOD.", "< lod", "<LOD", "小于检出限", "<检出限", "低于检出限", "未检出", "ND", "N.D.", "Not Detected", "<MDL", "< mdl", "<检测限"],
+  "unmeasured": ["未检测", "未测", "未检测定", "未做", "not tested", "no test", "NA", "N/A", "n.a.", "NA(未测)"],
+  "entry_missing": ["", " ", "  ", "NULL", "null", "None", "NONE", "nan", "NaN", "NA", "-999", "-9999", "-99", "999999", "****", "?", "？", "未知", "缺失", "--"],
+  "true_zero": ["0", "0.0", "0.00", "0.000", "零", "0 mg/L"],
+  "notes": {
+    "entry_missing_vs_unmeasured": "-999 归为录入缺失(无效源值)；'未检测'归为 unmeasured；二者都不得填 0 或均值。",
+    "true_zero": "显式 0 代表真实检出为 0，与缺失完全不同，必须保留为数值 0。",
+    "override": "若题面数据字典对某字段给出专门编码(如 -1=拒答)，在 case 材料中提取并优先于本通用字典。"
+  }
+}
